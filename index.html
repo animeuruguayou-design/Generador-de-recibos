@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Cobranza y Recibos</title>
+  <!-- Librerías externas para lectura de Excel/CSV e íconos -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- BARRA LATERAL (No se imprime) -->
+  <aside class="sidebar no-print">
+    <div class="brand">
+      <div class="brand-icon"><i data-lucide="receipt"></i></div>
+      <div>
+        <h1 id="sidebarBizName">Veterinaria del Norte</h1>
+        <span>Gestión de Socios y Recibos</span>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <button class="nav-btn active" data-tab="emision">
+        <i data-lucide="calendar-check"></i> Emisión del Mes
+      </button>
+      <button class="nav-btn" data-tab="padron">
+        <i data-lucide="users"></i> Padrón de Socios
+      </button>
+      <button class="nav-btn" data-tab="importar">
+        <i data-lucide="database-backup"></i> Importar / Respaldo
+      </button>
+      <button class="nav-btn" data-tab="config">
+        <i data-lucide="settings"></i> Datos del Comercio
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button id="btnPrintAllSidebar" class="btn btn-primary btn-block">
+        <i data-lucide="printer"></i> Imprimir Todos Seguidos
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL (No se imprime) -->
+  <main class="main-content no-print">
+
+    <!-- PESTAÑA 1: EMISIÓN DEL MES Y RESUMEN -->
+    <section id="tab-emision" class="tab-panel active">
+      <header class="page-header">
+        <div>
+          <h2>Emisión y Resumen Mensual</h2>
+          <p>Control de cuotas a cobrar y generación de talones continuos</p>
+        </div>
+        <div class="header-actions">
+          <div class="control-group">
+            <label for="selectMes">Período:</label>
+            <select id="selectMes"></select>
+          </div>
+          <div class="control-group">
+            <label for="selectPrintFilter">A imprimir:</label>
+            <select id="selectPrintFilter">
+              <option value="all">Todos los activos del mes</option>
+              <option value="pending">Solo pendientes de pago</option>
+              <option value="selected">Solo marcados en la tabla</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="selectPrintLayout">Formato hoja:</label>
+            <select id="selectPrintLayout">
+              <option value="continuous">Apilados seguidos (A4)</option>
+              <option value="single">1 por hoja / Formulario continuo
