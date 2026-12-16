@@ -8,6 +8,8 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
 </head>
 <body>
 
@@ -32,17 +34,8 @@
         <i data-lucide="database-backup"></i> Importar / Respaldo
       </button>
       <button class="nav-btn" data-tab="config">
-        <i data-lucide="settings"></i> Datos del Comercio
-      </button>
-    </nav>
-
-    <div class="sidebar-footer">
-      <button id="btnPrintAllSidebar" class="btn btn-primary btn-block">
-        <i data-lucide="printer"></i> Imprimir Todos Seguidos
-      </button>
-    </div>
-  </aside>
-    <!-- CONTENIDO PRINCIPAL (No se imprime) -->
+        <i data-lucide="settings"></i> Datos
+          <!-- CONTENIDO PRINCIPAL (No se imprime) -->
   <main class="main-content no-print">
 
     <!-- PESTAÑA 1: EMISIÓN DEL MES Y RESUMEN -->
@@ -168,8 +161,8 @@
           <tbody id="tbodyPadron"></tbody>
         </table>
       </div>
-                                                                      </section>
-                                                                          <!-- PESTAÑA 3: IMPORTAR Y RESPALDO -->
+      </section>
+          <!-- PESTAÑA 3: IMPORTAR Y RESPALDO -->
     <section id="tab-importar" class="tab-panel">
       <header class="page-header">
         <div>
@@ -298,5 +291,11 @@
   <div id="printContainer" class="print-only"></div>
 
   <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js');
+    }
+  </script>
 </body>
-</html>
+  </html>
+        
