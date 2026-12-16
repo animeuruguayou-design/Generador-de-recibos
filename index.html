@@ -42,8 +42,7 @@
       </button>
     </div>
   </aside>
-
-  <!-- CONTENIDO PRINCIPAL (No se imprime) -->
+    <!-- CONTENIDO PRINCIPAL (No se imprime) -->
   <main class="main-content no-print">
 
     <!-- PESTAÑA 1: EMISIÓN DEL MES Y RESUMEN -->
@@ -70,4 +69,234 @@
             <label for="selectPrintLayout">Formato hoja:</label>
             <select id="selectPrintLayout">
               <option value="continuous">Apilados seguidos (A4)</option>
-              <option value="single">1 por hoja / Formulario continuo
+              <option value="single">1 por hoja / Formulario continuo</option>
+            </select>
+          </div>
+          <button id="btnPrintBatch" class="btn btn-primary">
+            <i data-lucide="printer"></i> Imprimir Todos Seguidos (<span id="countToPrint">0</span>)
+          </button>
+        </div>
+      </header>
+
+      <!-- TARJETAS DE RESUMEN -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Socios a Emitir</span>
+          <strong class="kpi-value" id="kpiTotalSocios">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total a Recaudar</span>
+          <strong class="kpi-value text-blue" id="kpiTotalMonto">$ 0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Cobrado en el Mes</span>
+          <strong class="kpi-value text-green" id="kpiCobrado">$ 0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Pendiente de Cobro</span>
+          <strong class="kpi-value text-amber" id="kpiPendiente">$ 0</strong>
+        </div>
+      </div>
+
+      <!-- FILTROS DE TABLA -->
+      <div class="toolbar">
+        <input type="text" id="searchEmision" placeholder="Buscar por N° socio, nombre, dirección o zona..." />
+        <select id="filterEstadoPago">
+          <option value="all">Todos los estados de pago</option>
+          <option value="pendiente">Pendientes</option>
+          <option value="pagado">Pagados</option>
+        </select>
+        <button id="btnToggleSelectAll" class="btn btn-outline">Marcar / Desmarcar todos</button>
+      </div>
+
+      <!-- TABLA MENSUAL -->
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th width="36"><input type="checkbox" id="checkAllRows" checked /></th>
+              <th>N° Socio</th>
+              <th>Nombre / Razón Social</th>
+              <th>Dirección</th>
+              <th>Zona / Cobrador</th>
+              <th>Cuota</th>
+              <th>Estado Mes</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyEmision"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: PADRÓN DE SOCIOS -->
+    <section id="tab-padron" class="tab-panel">
+      <header class="page-header">
+        <div>
+          <h2>Padrón de Socios / Clientes</h2>
+          <p>Base de datos almacenada localmente en este equipo</p>
+        </div>
+        <button id="btnNewSocio" class="btn btn-primary">
+          <i data-lucide="user-plus"></i> Nuevo Socio
+        </button>
+      </header>
+
+      <div class="toolbar">
+        <input type="text" id="searchPadron" placeholder="Filtrar padrón por número, nombre o calle..." />
+        <select id="filterEstadoSocio">
+          <option value="all">Todos</option>
+          <option value="Activo">Activos</option>
+          <option value="Moroso">Morosos</option>
+          <option value="Inactivo">Inactivos</option>
+        </select>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>N° Socio</th>
+              <th>Nombre</th>
+              <th>Dirección</th>
+              <th>Teléfono</th>
+              <th>Zona</th>
+              <th>Cuota Base</th>
+              <th>Estado</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyPadron"></tbody>
+        </table>
+      </div>
+                                                                      </section>
+                                                                          <!-- PESTAÑA 3: IMPORTAR Y RESPALDO -->
+    <section id="tab-importar" class="tab-panel">
+      <header class="page-header">
+        <div>
+          <h2>Importar Base de Datos y Respaldos</h2>
+          <p>Carga tus planillas Excel/CSV o descarga una copia de seguridad</p>
+        </div>
+      </header>
+
+      <div class="cards-2col">
+        <div class="card">
+          <h3><i data-lucide="upload"></i> Cargar desde Excel o CSV</h3>
+          <p class="muted">Columnas admitidas: <code>numero</code>, <code>nombre</code>, <code>direccion</code>, <code>telefono</code>, <code>zona</code>, <code>cuota</code>, <code>estado</code>.</p>
+          <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" class="file-input" />
+          <div class="btn-row">
+            <button id="btnLoadDemo" class="btn btn-outline">Cargar Datos de Ejemplo</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><i data-lucide="download"></i> Exportar Respaldo</h3>
+          <p class="muted">Descarga toda tu base de datos actual para guardarla o abrirla en Excel.</p>
+          <div class="btn-row">
+            <button id="btnExportCSV" class="btn btn-primary">Descargar Excel / CSV</button>
+            <button id="btnExportJSON" class="btn btn-outline">Respaldo Completo (.JSON)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <h3><i data-lucide="clipboard-paste"></i> Pegar filas directamente desde Excel</h3>
+        <p class="muted">Copia las celdas desde tu planilla (Orden: N° Socio | Nombre | Dirección | Monto) y pégalas aquí:</p>
+        <textarea id="pasteArea" rows="5" placeholder="44752&#9;Juan Pérez&#9;Av. España 1234&#9;850"></textarea>
+        <button id="btnImportPaste" class="btn btn-primary mt-8">Importar Filas Pegadas</button>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: DATOS DEL COMERCIO -->
+    <section id="tab-config" class="tab-panel">
+      <header class="page-header">
+        <div>
+          <h2>Datos del Comercio / Emisor</h2>
+          <p>Información que aparecerá impresa en el encabezado de cada recibo</p>
+        </div>
+      </header>
+
+      <form id="formConfig" class="card form-grid">
+        <div class="field">
+          <label>Nombre del Comercio / Institución</label>
+          <input type="text" id="cfgNombre" required />
+        </div>
+        <div class="field">
+          <label>Subtítulo / Rubro</label>
+          <input type="text" id="cfgRubro" />
+        </div>
+        <div class="field">
+          <label>Dirección</label>
+          <input type="text" id="cfgDireccion" />
+        </div>
+        <div class="field">
+          <label>Teléfono / WhatsApp</label>
+          <input type="text" id="cfgTelefono" />
+        </div>
+        <div class="field">
+          <label>RUT / Documento Fiscal</label>
+          <input type="text" id="cfgRut" />
+        </div>
+        <div class="field">
+          <label>Texto al pie del recibo</label>
+          <input type="text" id="cfgPie" />
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn btn-primary">Guardar Configuración</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- MODAL AGREGAR / EDITAR SOCIO -->
+  <div id="modalSocio" class="modal no-print">
+    <div class="modal-box">
+      <h3 id="modalTitle">Nuevo Socio</h3>
+      <form id="formSocio" class="form-grid">
+        <input type="hidden" id="socioId" />
+        <div class="field">
+          <label>N° de Socio</label>
+          <input type="text" id="socioNumero" required />
+        </div>
+        <div class="field">
+          <label>Estado</label>
+          <select id="socioEstado">
+            <option value="Activo">Activo</option>
+            <option value="Moroso">Moroso</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Nombre Completo / Razón Social</label>
+          <input type="text" id="socioNombre" required />
+        </div>
+        <div class="field full">
+          <label>Dirección de Cobro</label>
+          <input type="text" id="socioDireccion" required />
+        </div>
+        <div class="field">
+          <label>Teléfono</label>
+          <input type="text" id="socioTelefono" />
+        </div>
+        <div class="field">
+          <label>Zona / Cobrador</label>
+          <input type="text" id="socioZona" placeholder="Ej: Centro / Zona 1" />
+        </div>
+        <div class="field full">
+          <label>Cuota Mensual ($)</label>
+          <input type="number" id="socioCuota" step="0.01" required />
+        </div>
+        <div class="field full modal-actions">
+          <button type="button" id="btnCloseModal" class="btn btn-outline">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Socio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ÁREA EXCLUSIVA DE IMPRESIÓN (Solo visible al imprimir) -->
+  <div id="printContainer" class="print-only"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
